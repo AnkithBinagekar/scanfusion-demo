@@ -1,27 +1,29 @@
-// src/pages/FusionPage.jsx
-
-import React from 'react';
+import React, { useState } from 'react';
 import UploadSection from '../components/UploadSection';
 import FusionOptions from '../components/FusionOptions';
-import S3ImageViewer from '../components/S3ImageViewer';
+import ImageSlider from '../components/ImageSlider';
 
 const FusionPage = () => {
+  const [uploadedImages, setUploadedImages] = useState([]);
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#0f2027] via-[#203a43] to-[#2c5364] text-white p-6">
       <h1 className="text-4xl font-bold text-center mb-2">Medical Image Fusion</h1>
       <p className="text-center text-gray-300 mb-8">
-        Upload your medical images and select fusion options to generate enhanced visualizations.
+        Upload your folder of image slices and configure fusion settings.
       </p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-        <UploadSection />
+        <UploadSection onImagesSelected={setUploadedImages} />
         <FusionOptions />
       </div>
 
-      <div className="mt-16 max-w-6xl mx-auto">
-        <h2 className="text-2xl font-semibold mb-4">S3 Image Viewer Demo</h2>
-        <S3ImageViewer />
-      </div>
+      {/* Uploaded Folder Preview */}
+      {uploadedImages.length > 0 && (
+        <div className="mt-12 max-w-3xl mx-auto">
+          <ImageSlider images={uploadedImages} />
+        </div>
+      )}
     </div>
   );
 };
